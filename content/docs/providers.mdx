@@ -48,7 +48,9 @@ providers:
 
 Run `HOST=127.0.0.1 browser-gateway serve --config ./gateway.yml`. For Playwright, pass `ws://127.0.0.1:9500/v1/connect?provider=cloudbrowser` to `chromium.connectOverCDP()`.
 
-This provider routes to one existing Chrome profile. `maxConcurrent` limits gateway connections. Each client that connects can control the desktop. For separate Chrome profiles, configure a provider entry for each desktop. If the desktop is paused, resume it in Cloudbrowser before reconnecting.
+This provider routes to one existing Chrome profile. `maxConcurrent` limits gateway connections. Each client that connects can control the desktop. For separate Chrome profiles, configure a provider entry for each desktop.
+
+Disconnecting the Playwright client leaves Chrome running. Pause the desktop in Cloudbrowser when you are done, then resume it before reconnecting.
 
 ### browserserve (self-hosted runtime)
 
