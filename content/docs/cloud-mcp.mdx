@@ -181,6 +181,17 @@ Agent sessions show an **Agent** label in the Sessions list and on the Overview.
 
 The cloud serves the same tools as the [self-hosted server](/mcp#tools) except `browser_status`, plus the options above on `browser_session`.
 
+### Which project a connection belongs to
+
+Every key and chat link belongs to one project. When a chat starts, the server's first line names that project and its workspace, so the agent knows where its calls will run. The `project_info` tool, listed at every address below, returns the same and what is set up on the project:
+
+- the project and workspace names
+- how many browser providers are on, and whether managed browsers are on
+- each web task service: ready, needs a key, or turned off
+- the credit balance
+
+It never returns an email, a key or a provider address, and it costs nothing. Ask the agent "which BrowserGateway project are you using?" to see it. To check a project key from code, call [`GET /v1/project`](/cloud-data-api#check-which-project-a-key-belongs-to).
+
 ### Web task tools
 
 When [web tasks](/cloud-web-tasks) are on for your workspace, the server also lists one tool per request type. The project picks the service, checks the answer is real and tries another service when it is not, so the agent does not need to know which services exist.

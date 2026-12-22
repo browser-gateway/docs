@@ -48,6 +48,38 @@ curl -X POST "https://cdp.browsergateway.io/v1/screenshot?token=bg_YOUR_ROUTER_K
 
 The project key is the same one you paste into Puppeteer or Playwright for CDP connections. Find it on the **Keys & access** page in the dashboard. The key decides which project, and so which providers, serve the call.
 
+## Check which project a key belongs to
+
+`GET /v1/project` returns the project the key belongs to and what is set up on it. It is free and does not count as a session.
+
+```bash
+curl "https://cdp.browsergateway.io/v1/project" \
+  -H "Authorization: Bearer bg_YOUR_ROUTER_KEY"
+```
+
+```json
+{
+  "ok": true,
+  "data": {
+    "project": { "id": "ri_7c2kq9...", "name": "Price watcher" },
+    "workspace": { "name": "Acme's workspace" },
+    "environment": "production",
+    "dashboard": "https://app.browsergateway.com",
+    "browsers": { "providersOn": 1, "managedBrowsers": "off" },
+    "webTasks": {
+      "available": true,
+      "services": [
+        { "name": "Our plain fetch", "state": "ready" },
+        { "name": "Spicrawl", "state": "needs_key" }
+      ]
+    },
+    "credit": { "balance": "$12.34" }
+  }
+}
+```
+
+The answer names the project and workspace, not a person: no email, no key, no provider names or addresses, and nothing about other projects. A missing or wrong key returns `401`.
+
 ## Billing
 
 Every successful call = one BYOK session. First 10,000 sessions per month are free across your workspace (CDP + Data API combined). Above that, each call draws `$0.0005` from the wallet.
