@@ -23,7 +23,7 @@ You bring the services: connect your own keys for Spicrawl, Firecrawl, TinyFish,
 | `web.read` | Read a page | One page address | The page's readable text, as markdown, plain text or HTML | No | Real content, not a block page, sign-in wall or error page |
 | `web.raw` | Raw page | One page address | The page's HTML, unchanged | No | Real content, not a block page, sign-in wall or error page |
 | `web.screenshot` | Screenshot | One page address and the format | A link to the image | No | Not blank and not a block page |
-| `web.extract` | Pull facts | One page address and the names of the facts you want | Each fact as a value | No | Every fact filled and found in the page |
+| `web.extract` | Pull facts | One page address and the names of the facts you want | Each fact as a value, or `null` when the page does not have it | No | Every value returned is on the page |
 | `web.search` | Search the web | A search phrase | Results with title, address and excerpt | No | Results came back and match the search |
 | `web.answer` | Research a question | A plain question, no address | A written answer and its sources | No | Sources cited; always returned as unverified |
 | `web.crawl` | Walk a site | A starting address and a page limit | The text of every page reached | No | Each page checked like Read a page |
@@ -101,7 +101,7 @@ The limit counts every attempt, including ones thrown away. When no connected se
 - `verified` says whether the checks could confirm the answer. `false` means a service answered but it could not be confirmed (Research a question is always `false`): check the sources before relying on it.
 - `took` lists every service tried, in order, with why each one was kept or thrown away.
 - Costs are in millicents: 1,000 millicents is one cent. They are charged by the services on your own keys, not by Browser Gateway, except BrowserGateway browsers, which count as sessions.
-- `result` by type: read and raw `text`; screenshot `link` (anyone with it can open the image for 7 days), `width`, `height`, `format`; extract `fields` (name to value); search `results` (`title`, `url`, `snippet`); answer `answer` and `citations`.
+- `result` by type: read and raw `text`; screenshot `link` (anyone with it can open the image for 7 days), `width`, `height`, `format`; extract `fields` (name to value, `null` when the page does not have it), `missing` (every fact with no value) and `rejected` (the ones where a service gave a value that is not on the page, which is left out); search `results` (`title`, `url`, `snippet`); answer `answer` and `citations`.
 
 ## Walk a site runs in the background
 

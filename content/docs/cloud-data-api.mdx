@@ -13,7 +13,7 @@ Three HTTPS endpoints on `cdp.browsergateway.io` that return page data directly,
 | `POST /v1/content` | JSON with page content in one or more formats | 10 MB |
 | `POST /v1/scrape` | JSON with CSS-selector matches, optional formats and screenshot | 5 MB |
 
-Every successful call counts as one BYOK session against your monthly ceiling (10,000 sessions per month, free). Errors (4xx and 5xx responses) never count. Above the ceiling each call costs `$0.0005` from the wallet.
+Every successful call on your own provider counts as one BYOK session against your monthly ceiling (10,000 sessions per month, free). Errors (4xx and 5xx responses) never count. Above the ceiling each call costs `$0.0005` from the wallet.
 
 This is a distinct surface from two others on the platform:
 
@@ -258,6 +258,10 @@ Response shape:
 ## Profiles are not supported
 
 The request schema accepts a `profile` field, but the cloud Data API ignores it: calls always run in a fresh browser without saved cookies or storage. To run with a saved profile, connect through the [Cloud CDP endpoint](/cloud-cdp) with `?profile=<slug>`.
+
+## Managed browsers as the backup
+
+When managed browsers are switched on as a backup for the project, these calls use them the way a live session does: when the project has no provider of its own, when every provider fails, or when every provider is full, depending on the setting. The call is then billed per second from your credit at the managed browser rate, and does not count toward the free sessions. A pinned call never falls back, and managed browsers do not open Google or YouTube pages.
 
 ## Provider pinning
 

@@ -187,7 +187,7 @@ Every key and chat link belongs to one project. When a chat starts, the server's
 
 - the project and workspace names
 - how many browser providers are on, and whether managed browsers are on
-- each web task service: ready, needs a key, or turned off
+- each web task service: ready, needs a key, turned off, or needs a browser (our own browsers, when the project has no provider and managed browsers are off)
 - the credit balance
 
 It never returns an email, a key or a provider address, and it costs nothing. Ask the agent "which BrowserGateway project are you using?" to see it. To check a project key from code, call [`GET /v1/project`](/cloud-data-api#check-which-project-a-key-belongs-to).
@@ -201,7 +201,7 @@ When [web tasks](/cloud-web-tasks) are on for your workspace, the server also li
 | `web_read_page` | Reads one page and returns its main text |
 | `web_raw_page` | Returns one page's HTML exactly as the server sends it |
 | `web_screenshot` | Takes a picture of one page and returns a 7-day link |
-| `web_extract` | Finds named facts on one page |
+| `web_extract` | Finds named facts on one page and names the ones the page does not have |
 | `web_search` | Searches the web and returns links |
 | `web_answer` | Answers a question with sources, always marked unverified |
 | `web_crawl` | Starts reading many pages of one site in the background and returns a run id |
