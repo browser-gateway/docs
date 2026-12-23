@@ -33,6 +33,23 @@ providers:
     priority: 1
 ```
 
+### StaticBox (persistent cloud Chrome)
+
+[StaticBox](https://staticbox.co/start?ref=browser_gateway) gives you a dedicated Chrome box that keeps its tabs and browser profile across connections. Create a key in your box’s Connect panel and set `STATICBOX_API_KEY` in the gateway process environment.
+
+```yaml
+providers:
+  staticbox:
+    url: wss://staticbox.co/cdp
+    headers:
+      Authorization: Bearer ${STATICBOX_API_KEY}
+    limits:
+      maxConcurrent: 1
+    priority: 1
+```
+
+Connect Playwright through the gateway with `chromium.connectOverCDP(wsEndpoint)`. Your box keeps its tabs when you disconnect, so a later connection can continue using them. Use one provider slot per StaticBox box and key.
+
 ### browserserve (self-hosted runtime)
 
 [browserserve](/browserserve) is a self-hosted browser server from the same stack: one container hands out isolated Chrome sessions with a warm pool, host-derived capacity, and an optional profile channel. It is the only self-host option that carries a full profile, including IndexedDB and service workers, across sessions.
