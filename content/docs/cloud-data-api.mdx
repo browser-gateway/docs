@@ -203,7 +203,7 @@ Response shape:
 }
 ```
 
-`readability` runs the page through a Readability-style extractor (removes chrome, isolates the main article). `markdown` runs the extractor with markdown output. `html` returns raw serialized HTML. `text` returns `document.body.innerText`.
+`markdown` returns the main content of the page as Markdown, without menus, sidebars and footers. `readability` returns the same content as clean HTML, with no scripts or styles and with full addresses on links and images. `html` returns raw serialized HTML. `text` returns `document.body.innerText`.
 
 ## /v1/scrape
 
